@@ -50,6 +50,33 @@ Generates additional debug images:
 - `*_debug_mask.jpg` — the saturation-based detection mask
 - `*_debug_outline.jpg` — detected bounding rectangles overlaid on the original
 
+## macOS Quick Action (right-click menu)
+
+You can set up a Finder Quick Action so you can right-click any image and extract post-its directly.
+
+1. Open **Automator** and create a new **Quick Action**
+2. Set **"Workflow receives current"** to `image files` in `Finder.app`
+3. Add a **Run Shell Script** action
+4. Set **Shell** to `/bin/zsh` and **Pass input** to `as arguments`
+5. Paste the following script (update the paths to match your setup):
+
+```bash
+export PATH="/usr/local/bin:/opt/homebrew/bin:$PATH"
+
+PYTHON="/path/to/python3"
+SCRIPT="/path/to/extract_postits.py"
+
+for f in "$@"; do
+    "$PYTHON" "$SCRIPT" "$f"
+done
+
+osascript -e 'display notification "Post-its extracted!" with title "Post-it Extractor"'
+```
+
+6. Save as `Extract Post-its`
+
+The action will appear when you right-click image files in Finder under **Quick Actions**. Extracted post-its are saved next to the original file.
+
 ## Tips
 
 - Works best with colored post-its (yellow, pink, green, blue) on a white/light background
