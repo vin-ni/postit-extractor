@@ -12,6 +12,8 @@ Extract individual post-it notes from scanned images. Detects colored post-its o
   <img src="demo/postit-multiple_postit_3.jpg" width="200" />
 </p>
 
+> For round and oval post-its, dark backgrounds or PDF scans, see [`round/`](round/README.md).
+
 ## How it works
 
 1. **Detection** — Thresholds the HSV saturation channel to separate colored post-its from the white scanner background
